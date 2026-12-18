@@ -1021,6 +1021,10 @@ private slots:
         QTRY_VERIFY(!generator.busy());
         QVERIFY(!posts(chosen).last().contains("lora"));
 
+        // A directory role does not identify a LoRA file to request.
+        write(state + "/models/main-image.json", q("{'recipe': {'artifacts': [{'lora': '.', 'dest': 'adapters'}]}}"));
+        QVERIFY(models.lorasFor(false).isEmpty());
+
         // A recipe LoRA (including nested paths) is sent by filename with multiplier 1.0, deduplicated.
         write(state + "/models/main-image.json",
               q("{'recipe': {'artifacts': [{'weights': 'model.safetensors'}, {'lora': 'loras/turbo.safetensors'}, {'lora': 'turbo.safetensors'}]}}"));

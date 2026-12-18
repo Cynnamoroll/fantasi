@@ -614,7 +614,7 @@ QJsonArray Models::lorasFor(bool edit) const {
     QSet<QString> seen;
     for (const QJsonValue &artifact : artifacts) {
         const QString name = QFileInfo(artifact.toObject().value("lora").toString()).fileName();
-        if (name.isEmpty() || seen.contains(name))
+        if (name.isEmpty() || name == "." || seen.contains(name))
             continue;
         seen.insert(name);
         loras << QJsonObject{{"path", name}, {"multiplier", 1.0}};
